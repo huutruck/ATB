@@ -646,6 +646,143 @@ html,body{background:#FFFFFF;color:#000000}
  #quizView .visual-col .image-frame{min-height:clamp(160px,42vh,250px)}
 }
 
+
+
+/* Compact learning screen: all four options and actions fit the available space.
+   Keep natural content height and shrink only when absolutely necessary. */
+@media all{
+ body:has(#quizView:not([hidden])) .shell{
+  max-width:1520px;
+  padding:clamp(5px,.8dvh,9px) clamp(10px,1.2vw,18px);
+ }
+ .main:has(#quizView:not([hidden])){
+  min-height:0;
+  padding:clamp(6px,.9dvh,10px) clamp(8px,1vw,15px);
+  justify-content:flex-start;
+ }
+ #quizView{
+  flex:0 0 auto;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"title" "prompt" "workspace" "note";
+  grid-template-rows:auto auto auto auto;
+  row-gap:clamp(5px,.85dvh,9px);
+ }
+ #quizView .topline{padding-bottom:5px}
+ #quizView .topline h1{font-size:clamp(21px,3.15dvh,27px);line-height:1.24}
+ #quizView .prompt{--question-font:clamp(18px,2.9dvh,23px);padding:1px 0;gap:3px}
+ #quizView .prompt .scenario,#quizView .prompt .question-heading,#quizView #questionText{line-height:1.28}
+ #quizView .quiz-workspace{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  grid-template-areas:"visual answers";
+  grid-template-rows:auto;
+  gap:clamp(9px,1.1vw,16px);
+  padding:clamp(6px,.9dvh,10px);
+ }
+ #quizView .visual-col,#quizView .question-col{
+  grid-template-rows:22px minmax(min-content,1fr);
+  gap:5px;
+ }
+ #quizView .column-tools{min-height:22px}
+ #quizView .column-label{font-size:14px}
+ #quizView .visual-col .image-frame{
+  aspect-ratio:auto;min-height:clamp(156px,37dvh,365px);height:auto;
+ }
+ #quizView .question-col .options-group{
+  grid-template-rows:repeat(4,minmax(min-content,1fr));gap:clamp(4px,.65dvh,7px);
+ }
+ #quizView .option{
+  min-height:clamp(40px,6.2dvh,62px);
+  padding:clamp(4px,.75dvh,8px) 9px;
+  grid-template-columns:30px minmax(0,1fr) 18px;
+  gap:8px;
+  border-radius:10px;
+ }
+ #quizView .option .letter{width:30px;height:30px;font-size:16px}
+ #quizView .option-text{font-size:clamp(15px,2.2dvh,17px);line-height:1.32;text-wrap:wrap}
+ #quizView .status-icon,#quizView .status-icon .icon{width:18px;height:18px}
+ #quizView .safety-note{padding:6px 10px;gap:8px}
+ #quizView .safety-note>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+ #quizView .safety-note h3,#quizView .safety-note p{font-size:13px;line-height:1.4;margin:0}
+ #quizView .safety-note p{flex:1 1 260px}
+ #quizView .safety-note>.icon{width:20px;height:20px}
+ #actionGroup{margin-top:6px;padding-top:6px;flex-shrink:0}
+ #actionGroup .action-inner{gap:8px;flex-wrap:nowrap}
+ #actionGroup .action-right{display:flex;gap:8px}
+ #actionGroup .btn{min-height:38px;padding:6px 12px;font-size:14px;white-space:normal}
+ #actionGroup .btn-primary{min-width:165px;width:auto}
+}
+@media(orientation:landscape) and (max-height:570px){
+ #quizView .topline h1{font-size:20px}
+ #quizView .prompt{--question-font:18px}
+ #quizView .visual-col .image-frame{min-height:156px}
+ #quizView .option{min-height:38px;padding:4px 8px}
+ #quizView .option .letter{width:28px;height:28px}
+ #quizView .option{grid-template-columns:28px minmax(0,1fr) 18px}
+}
+
+
+
+/* Same quiz layout at every viewport, including portrait phones.
+   The original side-by-side image/answer arrangement is never stacked. */
+@media(max-width:900px){
+ #quizView .quiz-workspace{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+ #quizView .visual-col,#quizView .question-col{grid-template-rows:26px minmax(min-content,1fr)}
+ #quizView .visual-col .image-frame{min-height:clamp(156px,34dvh,320px)}
+ #actionGroup .btn-prev,#actionGroup .btn-flag{flex:0 0 auto}
+}
+@media(max-width:600px){
+ body:has(#quizView:not([hidden])) .shell{padding:5px}
+ .main:has(#quizView:not([hidden])){padding:6px 3px;border-radius:0}
+ #quizView{row-gap:6px}
+ #quizView .topline h1{font-size:clamp(17px,4.6vw,21px);line-height:1.25}
+ #quizView .prompt{--question-font:clamp(15px,4.3vw,18px);gap:4px}
+ #quizView .prompt .scenario,#quizView .prompt .question-heading,#quizView #questionText{line-height:1.3}
+ #quizView .quiz-workspace{
+  grid-template-columns:minmax(0,.80fr) minmax(0,1.20fr);
+  grid-template-areas:"visual answers";
+  gap:6px;padding:5px;border-radius:10px;
+ }
+ #quizView .visual-col,#quizView .question-col{
+  grid-template-rows:32px minmax(min-content,1fr);gap:4px;
+ }
+ #quizView .column-tools{min-height:32px}
+ #quizView .column-label{font-size:12px;gap:4px;line-height:1.25}
+ #quizView .column-label .icon{width:15px;height:15px}
+ #quizView .visual-col .image-frame{aspect-ratio:auto;min-height:142px;border-radius:8px}
+ #quizView .question-col .options-group{gap:4px;grid-template-rows:repeat(4,minmax(44px,auto))}
+ #quizView .option{
+  grid-template-columns:21px minmax(0,1fr);
+  min-height:44px;padding:6px 5px;gap:5px;border-radius:8px;
+ }
+ #quizView .option .letter{width:21px;height:23px;font-size:13px;border-radius:6px}
+ #quizView .option-text{font-size:clamp(13.5px,3.6vw,15px);line-height:1.33}
+ /* The green/red answer cards already communicate results; keep the status
+    icon next to the letter without reserving a third narrow text column. */
+ #quizView .status-icon{position:absolute;left:8px;bottom:4px;width:14px;height:14px;pointer-events:none}
+ #quizView .status-icon .icon{width:14px;height:14px}
+ #quizView .option.correct,#quizView .option.wrong,#quizView .option.selected{padding-bottom:7px;min-height:48px}
+ #quizView .option.correct .letter,#quizView .option.wrong .letter,#quizView .option.selected .letter{align-self:start}
+ #quizView .safety-note{padding:6px;gap:6px;align-items:flex-start}
+ #quizView .safety-note>div{display:block}
+ #quizView .safety-note h3,#quizView .safety-note p{font-size:12px;line-height:1.35}
+ #quizView .safety-note>.icon{width:18px;height:18px}
+ #actionGroup{margin-top:5px;padding-top:5px}
+ #actionGroup .action-inner{
+  display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,2.28fr);gap:4px;align-items:stretch;
+ }
+ #actionGroup .action-right{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;align-items:stretch}
+ #actionGroup .btn{
+  min-height:44px;width:100%;min-width:0;padding:6px 4px;
+  font-size:12px;gap:3px;border-radius:8px;line-height:1.25;white-space:normal;
+ }
+ #actionGroup .btn .icon{width:14px;height:14px}
+}
+@media(max-width:360px){
+ #quizView .quiz-workspace{grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);gap:4px}
+ #quizView .option{padding:5px 4px;gap:4px}
+ #quizView .option-text{font-size:13px}
+ #actionGroup .btn .icon{width:12px;height:12px}
+}
+
 </style>
 </head>
 <body>
@@ -835,7 +972,7 @@ function loadQuestion(){
  $('quizDesc').textContent=pos>0?title.slice(0,pos).trim():'';$('quizDesc').hidden=pos<=0;$('questionText').textContent=pos>0?title.slice(pos):title;
  loadImage(q);renderOptions();updateProgress();
 }
-function selectAnswer(index){if(userAnswers[currentQuestion]!==null||!Number.isInteger(index)||index<0||index>=quizOrder[currentQuestion].options.length)return;pendingAnswers[currentQuestion]=index;renderOptions()}
+function selectAnswer(index){if(userAnswers[currentQuestion]!==null||!Number.isInteger(index)||index<0||index>=quizOrder[currentQuestion].options.length)return;pendingAnswers[currentQuestion]=index;renderOptions();scheduleQuizFit()}
 function confirmAnswer(){
  const i=pendingAnswers[currentQuestion];if(i===null||userAnswers[currentQuestion]!==null)return;
  userAnswers[currentQuestion]=i;renderOptions();updateProgress();
@@ -880,14 +1017,20 @@ function fitQuizViewport(){
  const main=document.querySelector('.main'),shell=document.querySelector('.shell');
  if(!main||!shell)return;
  main.style.zoom='';
- if($('quizView').hidden||window.innerWidth<951||window.innerHeight<420)return;
- const padding=parseFloat(getComputedStyle(shell).paddingTop)+parseFloat(getComputedStyle(shell).paddingBottom);
- const available=window.innerHeight-padding-3;
+ if($('quizView').hidden||!window.matchMedia('(min-width:760px), (min-width:600px) and (orientation:landscape)').matches)return;
+ const viewportHeight=document.documentElement.clientHeight||window.innerHeight;
+ if(viewportHeight<320)return;
+ const paddingBottom=parseFloat(getComputedStyle(shell).paddingBottom)||0;
  let zoom=1;
- for(let i=0;i<3;i++){
-  const height=main.getBoundingClientRect().height;
-  if(height<=available+1||height<=0)break;
-  const next=Math.max(.70,Math.min(zoom,zoom*(available/height)-.005));
+ // Measure the full content, including the last row of action buttons.
+ // Do not hide overflow: give unusually short windows a natural scroll fallback.
+ for(let i=0;i<7;i++){
+  const rect=main.getBoundingClientRect();
+  const action=$('actionGroup').getBoundingClientRect();
+  const height=Math.max(rect.height,action.bottom-rect.top,main.scrollHeight*zoom);
+  const available=viewportHeight-Math.max(0,rect.top+window.scrollY)-paddingBottom-4;
+  if(height<=available+0.5||height<=0)break;
+  const next=Math.max(.60,Math.min(zoom-.008,zoom*(available/height)-.008));
   if(next>=zoom-.001)break;
   zoom=next;
   main.style.zoom=String(zoom);
