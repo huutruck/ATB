@@ -82,10 +82,26 @@ h1{margin:0;font-weight:800;letter-spacing:-.04em;font-size:clamp(1.35rem,2.7vw,
 
 
 
-.toolbar{width:min(100%,1410px);background:#090909;border:1px solid var(--line);border-radius:15px;padding:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.tools{display:flex;gap:6px;align-items:center}
-.tool{display:flex;align-items:center;justify-content:center;gap:7px;min-height:41px;padding:8px 13px;border-radius:9px;background:transparent;color:#fff;font-size:clamp(.73rem,1vw,.85rem);font-weight:700;border:1px solid transparent;white-space:nowrap;transition:background var(--speed)}
-.tool:hover{background:#ffffff18;border-color:#ffffff33}
+.background: #FFFFFF;
+.border: 1px solid #E5E7EB;
+.color: #000000;
+.toolbar {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+}
+
+.tool {
+    color: #000000;
+}
+
+.tool:hover {
+    background: #FFF0F1;
+    border-color: #EE3138;
+}
+
+.tool:focus-visible {
+    outline-color: #EE3138;
+}.tool:hover{background:#ffffff18;border-color:#ffffff33}
 .tool.icon-only{padding:8px}
 .btn-primary{background:var(--red);color:var(--black);border:0;border-radius:11px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 19px;box-shadow:0 3px 0 #a81318;transition:filter var(--speed)}
 .btn-primary:hover{filter:brightness(.93)}
